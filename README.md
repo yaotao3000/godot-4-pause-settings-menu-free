@@ -6,7 +6,7 @@ Run the Matinee sample in Godot 4.6. Its code and geometric placeholder art are 
 
 ## Try the menu
 
-Download the [v1.0.0 ZIP](https://github.com/yaotao3000/godot-4-pause-settings-menu-free/releases/tag/v1.0.0), extract it, import `project.godot` in Godot 4.6 Standard and press **F5**.
+Download the [v1.0.1 ZIP](https://github.com/yaotao3000/godot-4-pause-settings-menu-free/releases/tag/v1.0.1), extract it, import `project.godot` in Godot 4.6 Standard and press **F5**.
 
 1. Open the booth and stamp a ticket. Press **Esc** or **F10** to pause the shift clock.
 2. Open Settings. Change the font size, contrast and volume. **Test chime** plays a generated tone at the draft volume.
