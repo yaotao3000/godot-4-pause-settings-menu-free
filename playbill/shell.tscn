@@ -1,0 +1,174 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://playbill/shell.gd" id="shell"]
+[ext_resource type="Theme" path="res://playbill/playbill.tres" id="theme"]
+[ext_resource type="Script" path="res://playbill/geometry_stage.gd" id="stage"]
+
+[node name="Playbill" type="CanvasLayer"]
+layer = 90
+process_mode = 3
+script = ExtResource("shell")
+
+[node name="Shade" type="Control" parent="."]
+unique_name_in_owner = true
+anchor_right = 1.0
+anchor_bottom = 1.0
+theme = ExtResource("theme")
+mouse_filter = 0
+
+[node name="Backdrop" type="Control" parent="Shade"]
+anchor_right = 1.0
+anchor_bottom = 1.0
+script = ExtResource("stage")
+mouse_filter = 2
+
+[node name="Scrim" type="ColorRect" parent="Shade"]
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0.12, 0.07, 0.1, 0.56)
+visible = false
+mouse_filter = 2
+
+[node name="Card" type="PanelContainer" parent="Shade"]
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 36.0
+offset_top = -225.0
+offset_right = 422.0
+offset_bottom = 225.0
+grow_vertical = 2
+
+[node name="Padding" type="MarginContainer" parent="Shade/Card"]
+theme_override_constants/margin_left = 14
+theme_override_constants/margin_right = 14
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_bottom = 10
+
+[node name="Page" type="VBoxContainer" parent="Shade/Card/Padding"]
+alignment = 1
+theme_override_constants/separation = 12
+
+[node name="Heading" type="Label" parent="Shade/Card/Padding/Page"]
+unique_name_in_owner = true
+text = "The Matinee"
+theme_override_font_sizes/font_size = 37
+autowrap_mode = 3
+
+[node name="Title" type="VBoxContainer" parent="Shade/Card/Padding/Page"]
+unique_name_in_owner = true
+theme_override_constants/separation = 8
+visible = true
+
+[node name="Pause" type="VBoxContainer" parent="Shade/Card/Padding/Page"]
+unique_name_in_owner = true
+theme_override_constants/separation = 8
+visible = false
+
+[node name="Settings" type="VBoxContainer" parent="Shade/Card/Padding/Page"]
+unique_name_in_owner = true
+theme_override_constants/separation = 8
+visible = false
+
+[node name="Intro" type="Label" parent="Shade/Card/Padding/Page/Title"]
+unique_name_in_owner = true
+text = "Tickets, please. The front doors open in five minutes."
+autowrap_mode = 3
+
+[node name="Enter" type="Button" parent="Shade/Card/Padding/Page/Title"]
+unique_name_in_owner = true
+text = "Open the ticket booth"
+
+
+[node name="TitleSettings" type="Button" parent="Shade/Card/Padding/Page/Title"]
+unique_name_in_owner = true
+text = "Settings"
+
+
+[node name="PauseText" type="Label" parent="Shade/Card/Padding/Page/Pause"]
+unique_name_in_owner = true
+text = "Your session is paused."
+autowrap_mode = 3
+
+[node name="Resume" type="Button" parent="Shade/Card/Padding/Page/Pause"]
+unique_name_in_owner = true
+text = "Resume"
+
+
+[node name="PauseSettings" type="Button" parent="Shade/Card/Padding/Page/Pause"]
+unique_name_in_owner = true
+text = "Settings"
+
+
+[node name="ToTitle" type="Button" parent="Shade/Card/Padding/Page/Pause"]
+unique_name_in_owner = true
+text = "Return to title"
+
+
+[node name="Large" type="CheckButton" parent="Shade/Card/Padding/Page/Settings"]
+unique_name_in_owner = true
+text = "Large menu type"
+
+
+[node name="Contrast" type="CheckButton" parent="Shade/Card/Padding/Page/Settings"]
+unique_name_in_owner = true
+text = "High contrast"
+
+
+[node name="Level" type="HBoxContainer" parent="Shade/Card/Padding/Page/Settings"]
+unique_name_in_owner = true
+
+
+[node name="Volume" type="HSlider" parent="Shade/Card/Padding/Page/Settings"]
+unique_name_in_owner = true
+size_flags_horizontal = 3
+step = 5.0
+custom_minimum_size = Vector2(0,24)
+
+[node name="TestChime" type="Button" parent="Shade/Card/Padding/Page/Settings"]
+unique_name_in_owner = true
+text = "Test chime"
+
+
+[node name="Notice" type="Label" parent="Shade/Card/Padding/Page/Settings"]
+unique_name_in_owner = true
+text = ""
+autowrap_mode = 3
+
+[node name="Actions" type="HBoxContainer" parent="Shade/Card/Padding/Page/Settings"]
+unique_name_in_owner = true
+
+
+[node name="VolumeLabel" type="Label" parent="Shade/Card/Padding/Page/Settings/Level"]
+unique_name_in_owner = true
+text = "Volume"
+size_flags_horizontal = 3
+
+[node name="Amount" type="Label" parent="Shade/Card/Padding/Page/Settings/Level"]
+unique_name_in_owner = true
+text = "80%"
+
+
+[node name="Apply" type="Button" parent="Shade/Card/Padding/Page/Settings/Actions"]
+unique_name_in_owner = true
+text = "Apply"
+size_flags_horizontal = 3
+
+[node name="Cancel" type="Button" parent="Shade/Card/Padding/Page/Settings/Actions"]
+unique_name_in_owner = true
+text = "Cancel"
+size_flags_horizontal = 3
+
+[node name="OpenPause" type="Button" parent="."]
+unique_name_in_owner = true
+text = "Pause"
+theme = ExtResource("theme")
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -45.0
+offset_top = 8.0
+offset_right = 45.0
+offset_bottom = 47.0
+visible = false
+
+[node name="Chime" type="AudioStreamPlayer" parent="."]
+unique_name_in_owner = true

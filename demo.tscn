@@ -1,0 +1,44 @@
+[gd_scene format=3]
+[ext_resource type="Script" path="res://demo.gd" id="demo"]
+[ext_resource type="PackedScene" path="res://playbill/shell.tscn" id="menu"]
+[ext_resource type="Script" path="res://playbill/geometry_stage.gd" id="stage"]
+[ext_resource type="Theme" path="res://playbill/playbill.tres" id="theme"]
+
+[node name="TicketBooth" type="Control"]
+anchor_right = 1.0
+anchor_bottom = 1.0
+script = ExtResource("demo")
+theme = ExtResource("theme")
+
+[node name="Stage" type="Control" parent="."]
+anchor_right = 1.0
+anchor_bottom = 1.0
+script = ExtResource("stage")
+mouse_filter = 2
+
+[node name="Till" type="PanelContainer" parent="."]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = -275.0
+offset_top = -156.0
+offset_right = 275.0
+offset_bottom = -20.0
+
+[node name="Controls" type="VBoxContainer" parent="Till"]
+
+[node name="Shift" type="Label" parent="Till/Controls"]
+unique_name_in_owner = true
+horizontal_alignment = 1
+text = "Ticket booth"
+
+[node name="Ticket" type="Button" parent="Till/Controls"]
+unique_name_in_owner = true
+text = "Stamp a ticket"
+
+[node name="Clock" type="Label" parent="Till/Controls"]
+unique_name_in_owner = true
+horizontal_alignment = 1
+
+[node name="Playbill" parent="." instance=ExtResource("menu")]
